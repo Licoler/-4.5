@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Page Lens",
+  "version": "1.0.0",
+  "description": "Анализ страницы, подсветка элементов и заметки по доменам.",
+  "permissions": ["storage", "activeTab"],
+  "action": {
+    "default_title": "Page Lens",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

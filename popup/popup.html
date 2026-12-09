@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Lens</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header class="topbar"><div><h1>Page Lens</h1><p id="page-host">Определяем страницу…</p></div><button id="refresh" type="button" title="Обновить" aria-label="Обновить">↻</button></header>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section id="page-controls" aria-label="Инструменты страницы">
+      <h2>Статистика</h2>
+      <dl class="stats">
+        <div><dt>Слова</dt><dd id="stat-words">—</dd></div>
+        <div><dt>Время чтения</dt><dd id="stat-reading">—</dd></div>
+        <div><dt>Заголовки</dt><dd id="stat-headings">—</dd></div>
+        <div><dt>Ссылки</dt><dd id="stat-links">—</dd></div>
+        <div><dt>Внешние ссылки</dt><dd id="stat-external">—</dd></div>
+        <div><dt>Изображения без alt</dt><dd id="stat-images">—</dd></div>
+      </dl>
+      <h2>Инструменты</h2>
+      <label class="control"><input id="widget-toggle" type="checkbox"><span>Показать виджет</span></label>
+      <label class="control"><input id="heading-toggle" type="checkbox"><span>Подсветить заголовки (H1-H3)</span></label>
+      <label class="control"><input id="image-toggle" type="checkbox"><span>Подсветить img без alt</span></label>
+    </section>
+    <section class="notes-section">
+      <div class="section-heading"><h2>Заметки по доменам</h2><span id="notes-count">0</span></div>
+      <div id="notes-list" class="notes-list"></div>
+      <p id="empty-notes" class="empty">Сохранённых заметок пока нет.</p>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
